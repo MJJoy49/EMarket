@@ -1,0 +1,18 @@
+<div class="modal fade" id="verifyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content auth-card text-center">
+            <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg icon" aria-hidden="true"></i></button>
+            @if (ViewData["VerifyOk"] != null && (bool)ViewData["VerifyOk"]!)
+            {
+                <i class="bi bi-check-circle auth-icon icon-ok" aria-hidden="true"></i>
+                <h1 class="auth-title">Email verified</h1>
+            }
+            else
+            {
+                <i class="bi bi-exclamation-circle auth-icon icon-error" aria-hidden="true"></i>
+                <h1 class="auth-title">This link is not valid or has expired.</h1>
+            }
+            <button class="btn btn-main" type="button" data-bs-target="#loginModal" data-bs-toggle="modal">Log in</button>
+        </div>
+    </div>
+</div>

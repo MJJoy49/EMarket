@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MailKit" Version="5.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\EMarket.DAL\EMarket.DAL.csproj" />
     <ProjectReference Include="..\EMarket.Domain\EMarket.Domain.csproj" />
     <ProjectReference Include="..\EMarket.Shared\EMarket.Shared.csproj" />

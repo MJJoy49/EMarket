@@ -1,0 +1,7 @@
+@* Message under a form. Shows only in the popup that is open. *@
+@model string
+@if ((string?)ViewData["OpenModal"] == Model && ViewData["Message"] != null)
+{
+    bool isError = ViewData["IsError"] != null && (bool)ViewData["IsError"]!;
+    <p class="form-message @(isError ? "error" : "ok")">@ViewData["Message"]</p>
+}

@@ -1,0 +1,19 @@
+<div class="modal fade" id="forgotModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content auth-card">
+            <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg icon" aria-hidden="true"></i></button>
+            <h1 class="auth-title">Forgot password</h1>
+            <form asp-controller="Auth" asp-action="ForgotPassword" method="post">
+                <div class="mb-3">
+                    <label class="form-label" for="forgot-Email">Email *</label>
+                    <input class="form-control" id="forgot-Email" name="Email" type="email" value="@ViewData["forgot_Email"]" />
+                </div>
+                <partial name="~/Views/Auth/_Message.cshtml" model='"forgotModal"' />
+                <div class="text-center">
+                    <button class="btn btn-main" type="submit">Send reset link</button>
+                </div>
+                <p class="text-center mt-3 mb-0"><a href="#" data-bs-target="#loginModal" data-bs-toggle="modal">Back to login</a></p>
+            </form>
+        </div>
+    </div>
+</div>

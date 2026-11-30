@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EMarket</title>
+    <script type="importmap"></script>
+    <script>
+        // Use the saved day / night choice before the page shows
+        var savedTheme = localStorage.getItem("theme");
+        if (savedTheme) {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+    </script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EMarket.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container d-flex align-items-center justify-content-between py-3">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <img class="brand-logo logo-night" src="~/images/emarket-night.svg" alt="EMarket" />
+                <img class="brand-logo logo-day" src="~/images/emarket-day.svg" alt="EMarket" />
+            </a>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Day or night mode">
+                    <i class="bi bi-sun icon icon-sun" aria-hidden="true"></i>
+                    <i class="bi bi-moon icon icon-moon" aria-hidden="true"></i>
+                </button>
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <div class="dropdown">
+                        <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account">
+                            <i class="bi bi-person icon" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-menu">
+                            <li class="user-menu-name">@User.Identity.Name</li>
+                            <li>
+                                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#changeModal">
+                                    <i class="bi bi-key" aria-hidden="true"></i> Change password
+                                </button>
+                            </li>
+                            <li>
+                                <form asp-controller="Auth" asp-action="ResendVerification" method="post" class="m-0">
+                                    <button class="dropdown-item" type="submit">
+                                        <i class="bi bi-envelope-check" aria-hidden="true"></i> Resend verification email
+                                    </button>
+                                </form>
+                            </li>
+                            <li>
+                                <form asp-controller="Auth" asp-action="Logout" method="post" class="m-0">
+                                    <button class="dropdown-item" type="submit">
+                                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <button class="icon-btn" type="button" aria-label="Register" data-bs-toggle="modal" data-bs-target="#registerModal">
+                        <i class="bi bi-person-plus icon" aria-hidden="true"></i>
+                    </button>
+                    <button class="icon-btn" type="button" aria-label="Log in" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="bi bi-box-arrow-in-right icon" aria-hidden="true"></i>
+                    </button>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <partial name="~/Views/Auth/_AuthModals.cshtml" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/auth/password-eye.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

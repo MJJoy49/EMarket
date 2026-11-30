@@ -1,0 +1,18 @@
+/* Page parts of the layout (olive dark theme) */
+
+a {
+  color: #D8D8D0;
+}
+
+.border-top {
+  border-top: 2px dashed #ABAB9B;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+  color: #ABAB9B;
+}

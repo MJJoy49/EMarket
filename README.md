@@ -1,4 +1,13 @@
 # EMarket
+
+## এখন পর্যন্ত কী হয়েছে (আপডেট: 2026-11-30)
+- ✔ Auth Api: register, login, refresh, logout, verify email, forgot/reset/change password
+- ✔ Web এখন MVC (Razor Pages না): Controller → ApiClient → Api
+- ✔ Token থাকে encrypted HttpOnly cookie-তে (JS বা localStorage-এ না), সব form-এ anti-forgery
+- ✔ Popup UI: Login, Register, Forgot, Reset, Change password, Verify email; toast; নির্দিষ্ট validation message
+- ✔ Day/Night theme (sun/moon), Bootstrap Icons, logo (night + day), login-এর পর user dropdown
+- ✘ বাকি: seller আবেদন ও admin review, profile/address, catalog, cart, order, payment, Polly, TokenHandler, CSP, test
+- Run: Api ও Web দুটোই Rebuild করে চালান; static ফাইল বদলালে Ctrl+F5। SMTP এখনো localhost:25।
 ```
 EMarket/
 ├─ .github/                                        ← chore/repo-config ✔
@@ -174,17 +183,19 @@ EMarket/
 │  │  ├─ Program.cs, appsettings.json (গোপন কিছু নয়)   ← chore/api-foundation
 │  │  └─ Properties/launchSettings.json
 │  │
-│  └─ EMarket.Web/ (Razor Pages, শুধু Api-কে HTTP-তে ডাকে)
+│  └─ EMarket.Web/ (MVC: Controllers + Views, শুধু Api-কে HTTP-তে ডাকে)
 │     ├─ Clients/
-│     │  ├─ ApiClientBase.cs                         ← feature/identity-register
-│     │  ├─ TokenHandler.cs                          ← feature/identity-login
+│     │  ├─ ApiClient.cs, ApiResult.cs, ApiError.cs  ✔ typed HttpClient, Api-কে POST করে
 │     │  └─ ProductsClient, CartClient ...           ← যে branch-এ লাগে
-│     ├─ Pages/
-│     │  ├─ Shared/ _Layout, _ValidationScriptsPartial ← feature/identity-register
-│     │  ├─ Account/Register                         ← feature/identity-register
-│     │  ├─ Account/Login, Logout                    ← feature/identity-login
-│     │  ├─ Account/ForgotPassword, ResetPassword,
-│     │  │          VerifyEmail, ChangePassword      ← feature/identity-email
+│     ├─ Controllers/
+│     │  ├─ HomeController.cs                        ✔ Index, Privacy, Error
+│     │  └─ AuthController.cs                        ✔ Login, Logout, Register, VerifyEmail,
+│     │                                                ForgotPassword, ResetPassword, ChangePassword
+│     ├─ Views/
+│     │  ├─ Shared/ _Layout (header: logo, sun/moon, user menu) ✔
+│     │  ├─ Home/ Index, Privacy                     ✔
+│     │  ├─ Auth/ _AuthModals + Login, Register, Forgot,
+│     │  │        Reset, Change, Verify popup        ✔ (Bootstrap modal)
 │     │  ├─ Profile/, Addresses/                     ← feature/profile
 │     │  ├─ BecomeSeller/ Apply, Status              ← feature/seller-application
 │     │  ├─ Index (হোম), Products/ Index, Details    ← feature/browse-search

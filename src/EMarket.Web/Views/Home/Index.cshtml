@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+@if (ViewData["Toast"] != null)
+{
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast app-toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-body">
+                <i class="bi bi-check-circle icon-ok" aria-hidden="true"></i>
+                <span>@ViewData["Toast"]</span>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @if (ViewData["Toast"] != null)
+    {
+        <script>
+            // Show the small message for 4 seconds
+            var toast = new bootstrap.Toast(document.getElementById("appToast"), { delay: 4000 });
+            toast.show();
+        </script>
+    }
+    @if (ViewData["OpenModal"] != null)
+    {
+        <script>
+            // Open the popup (error, link from email, ...)
+            var popup = new bootstrap.Modal(document.getElementById("@ViewData["OpenModal"]"));
+            popup.show();
+        </script>
+    }
+}

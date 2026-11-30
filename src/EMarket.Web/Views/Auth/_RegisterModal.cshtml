@@ -1,0 +1,39 @@
+<div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content auth-card">
+            <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg icon" aria-hidden="true"></i></button>
+            <h1 class="auth-title">Create account</h1>
+            <form asp-controller="Auth" asp-action="Register" method="post">
+                <div class="mb-3">
+                    <label class="form-label" for="reg-FullName">Full name *</label>
+                    <input class="form-control" id="reg-FullName" name="FullName" type="text" value="@ViewData["reg_FullName"]" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-Email">Email *</label>
+                    <input class="form-control" id="reg-Email" name="Email" type="email" value="@ViewData["reg_Email"]" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-Phone">Mobile *</label>
+                    <input class="form-control" id="reg-Phone" name="Phone" type="tel" value="@ViewData["reg_Phone"]" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-Password">Password *</label>
+                    <input class="form-control" id="reg-Password" name="Password" type="password" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-ConfirmPassword">Confirm password *</label>
+                    <input class="form-control" id="reg-ConfirmPassword" name="ConfirmPassword" type="password" />
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" id="reg-AcceptTerms" name="AcceptTerms" type="checkbox" value="true" />
+                    <label class="form-check-label" for="reg-AcceptTerms">I accept the <a href="#">Terms and Conditions</a></label>
+                </div>
+                <partial name="~/Views/Auth/_Message.cshtml" model='"registerModal"' />
+                <div class="text-center">
+                    <button class="btn btn-main" type="submit">Create account</button>
+                </div>
+                <p class="text-center mt-3 mb-0"><a href="#" data-bs-target="#loginModal" data-bs-toggle="modal">Log in</a></p>
+            </form>
+        </div>
+    </div>
+</div>
